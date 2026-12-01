@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DebugOverlay } from './dev/DebugOverlay';
-import { ShopUpgradeId, WeaponId } from './game/config';
-import { GameEngine, GameMode, HudSnapshot, RunSummary } from './game/engine';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ShopUpgradeId, WeaponId } from './game/config';
+import type { GameEngine, GameMode, HudSnapshot, RunSummary } from './game/engine';
 import { generateRandomSeed, getUtcDailyInfo } from './game/rng';
 import {
   GameSettings,
@@ -9,17 +8,25 @@ import {
   purchaseShopUpgrade,
   resetSaveStorage,
   SaveData,
+  writeSave,
 } from './game/save';
-import { UpgradeOption } from './game/systems/upgrades';
-import { Codex } from './ui/Codex';
-import { GameOver } from './ui/GameOver';
-import { Hud } from './ui/Hud';
-import { LevelUp } from './ui/LevelUp';
-import { Pause } from './ui/Pause';
-import { Settings } from './ui/Settings';
-import { Shop } from './ui/Shop';
+import type { UpgradeOption } from './game/systems/upgrades';
 import { Title } from './ui/Title';
-import { WeaponSelect } from './ui/WeaponSelect';
+
+// Code-split secondary modals, gameplay HUD, and debug overlay for fast initial load
+const Hud = lazy(() => import('./ui/Hud').then((m) => ({ default: m.Hud })));
+const WeaponSelect = lazy(() =>
+  import('./ui/WeaponSelect').then((m) => ({ default: m.WeaponSelect }))
+);
+const LevelUp = lazy(() => import('./ui/LevelUp').then((m) => ({ default: m.LevelUp })));
+const Pause = lazy(() => import('./ui/Pause').then((m) => ({ default: m.Pause })));
+const GameOver = lazy(() => import('./ui/GameOver').then((m) => ({ default: m.GameOver })));
+const Shop = lazy(() => import('./ui/Shop').then((m) => ({ default: m.Shop })));
+const Codex = lazy(() => import('./ui/Codex').then((m) => ({ default: m.Codex })));
+const Settings = lazy(() => import('./ui/Settings').then((m) => ({ default: m.Settings })));
+const DebugOverlay = lazy(() =>
+  import('./dev/DebugOverlay').then((m) => ({ default: m.DebugOverlay }))
+);
 
 type Screen =
   | 'title'
@@ -34,6 +41,8 @@ type SubModal = 'none' | 'shop' | 'codex' | 'settings';
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<GameEngine | null>(null);
+  const enginePromiseRef = useRef<Promise<GameEngine | null> | null>(null);
+  const unmountedRef = useRef(false);
   const [engineInstance, setEngineInstance] = useState<GameEngine | null>(null);
 
   const queryParams = useMemo(() => {
@@ -56,7 +65,9 @@ export default function App() {
   const [rerollsLeft, setRerollsLeft] = useState<number>(0);
   const [summary, setSummary] = useState<RunSummary | null>(null);
 
-  // Mirror state machine to document.body.dataset.state for accessibility & testing
+  const isViewportLocked = screen !== 'title' || subModal !== 'none';
+
+  // Mirror state machine to document.body attributes for accessibility, scroll locking & testing
   useEffect(() => {
     const bodyState =
       screen === 'playing'
@@ -67,77 +78,130 @@ export default function App() {
             ? 'gameover'
             : 'title';
     document.body.dataset.state = bodyState;
-  }, [screen]);
+    document.body.dataset.locked = isViewportLocked ? 'true' : 'false';
+    if (isViewportLocked && window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [screen, isViewportLocked]);
 
-  // Mount isolated Canvas2D engine once
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+  // Lazily load and mount the isolated Canvas2D engine after first paint
+  const ensureEngine = useCallback((): Promise<GameEngine | null> => {
+    if (engineRef.current) return Promise.resolve(engineRef.current);
+    if (enginePromiseRef.current) return enginePromiseRef.current;
 
-    const engine = new GameEngine({
-      onHudUpdate: (nextHud) => setHud(nextHud),
-      onLevelUpOffers: (nextOffers, nextRerolls) => {
-        setOffers(nextOffers);
-        setRerollsLeft(nextRerolls);
-        setScreen('level_up');
-      },
-      onPauseChanged: (paused) => {
-        setScreen(paused ? 'paused' : 'playing');
-        if (!paused) setSubModal('none');
-      },
-      onRunFinished: (runSummary, updatedSave) => {
-        setSave(updatedSave);
-        setSummary(runSummary);
-        setScreen('gameover');
-      },
-      onSaveChanged: (updatedSave) => {
-        setSave(updatedSave);
-      },
+    const promise = import('./game/engine').then(({ GameEngine: EngineCtor }) => {
+      if (unmountedRef.current || !canvasRef.current) return null;
+      if (engineRef.current) return engineRef.current;
+
+      const engine = new EngineCtor({
+        onHudUpdate: (nextHud) => setHud(nextHud),
+        onLevelUpOffers: (nextOffers, nextRerolls) => {
+          setOffers(nextOffers);
+          setRerollsLeft(nextRerolls);
+          setScreen('level_up');
+        },
+        onPauseChanged: (paused) => {
+          setScreen(paused ? 'paused' : 'playing');
+          if (!paused) setSubModal('none');
+        },
+        onRunFinished: (runSummary, updatedSave) => {
+          setSave(updatedSave);
+          setSummary(runSummary);
+          setScreen('gameover');
+        },
+        onSaveChanged: (updatedSave) => {
+          setSave(updatedSave);
+        },
+      });
+
+      engineRef.current = engine;
+      setEngineInstance(engine);
+      engine.mount(canvasRef.current);
+      return engine;
     });
 
-    engineRef.current = engine;
-    setEngineInstance(engine);
-    engine.mount(canvas);
+    enginePromiseRef.current = promise;
+    return promise;
+  }, []);
+
+  useEffect(() => {
+    unmountedRef.current = false;
+    let timerId: number | null = null;
+    let started = false;
+
+    const triggerMount = () => {
+      if (started || unmountedRef.current) return;
+      started = true;
+      window.removeEventListener('pointerdown', triggerMount);
+      window.removeEventListener('pointermove', triggerMount);
+      window.removeEventListener('keydown', triggerMount);
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+      void ensureEngine();
+    };
 
     if (queryParams.autostart) {
-      setScreen('playing');
-      engine.startRun({ mode: 'free', weapon: 'pulse_blaster', fromGesture: false });
+      started = true;
+      void ensureEngine().then((engine) => {
+        if (!engine || unmountedRef.current) return;
+        setScreen('playing');
+        engine.startRun({ mode: 'free', weapon: 'pulse_blaster', fromGesture: false });
+      });
+    } else {
+      window.addEventListener('pointerdown', triggerMount, { passive: true, once: true });
+      window.addEventListener('pointermove', triggerMount, { passive: true, once: true });
+      window.addEventListener('keydown', triggerMount, { passive: true, once: true });
+      timerId = window.setTimeout(triggerMount, 1600);
     }
 
     return () => {
-      engine.unmount();
+      unmountedRef.current = true;
+      window.removeEventListener('pointerdown', triggerMount);
+      window.removeEventListener('pointermove', triggerMount);
+      window.removeEventListener('keydown', triggerMount);
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
+      engineRef.current?.unmount();
       engineRef.current = null;
+      enginePromiseRef.current = null;
       setEngineInstance(null);
     };
-  }, [queryParams.autostart]);
+  }, [ensureEngine, queryParams.autostart]);
 
   const daily = getUtcDailyInfo();
 
-  const handleOpenModeSelect = useCallback((mode: GameMode) => {
-    engineRef.current?.audio.unlock();
-    setSelectedMode(mode);
-    if (mode === 'free') {
-      setFreeSeed(generateRandomSeed());
-    }
-    setSubModal('none');
-    setScreen('weapon_select');
-  }, []);
+  const handleOpenModeSelect = useCallback(
+    (mode: GameMode) => {
+      void ensureEngine().then((engine) => engine?.audio.unlock());
+      setSelectedMode(mode);
+      if (mode === 'free') {
+        setFreeSeed(generateRandomSeed());
+      }
+      setSubModal('none');
+      setScreen('weapon_select');
+    },
+    [ensureEngine]
+  );
 
   const handleSelectWeapon = useCallback(
     (weapon: WeaponId) => {
-      const engine = engineRef.current;
-      if (!engine) return;
       (document.activeElement as HTMLElement | null)?.blur?.();
       setSummary(null);
       setSubModal('none');
       setScreen('playing');
-      engine.startRun({
-        mode: selectedMode,
-        weapon,
-        seed: selectedMode === 'daily' ? daily.seed : freeSeed,
+      void ensureEngine().then((engine) => {
+        if (!engine || unmountedRef.current) return;
+        engine.startRun({
+          mode: selectedMode,
+          weapon,
+          seed: selectedMode === 'daily' ? daily.seed : freeSeed,
+        });
       });
     },
-    [selectedMode, daily.seed, freeSeed]
+    [ensureEngine, selectedMode, daily.seed, freeSeed]
   );
 
   const handleSelectUpgrade = useCallback((index: number) => {
@@ -178,14 +242,35 @@ export default function App() {
   }, []);
 
   const handleToggleMute = useCallback(() => {
-    engineRef.current?.toggleMute();
+    if (engineRef.current) {
+      engineRef.current.toggleMute();
+      return;
+    }
+    setSave((prev) => {
+      const next: SaveData = {
+        ...prev,
+        settings: { ...prev.settings, muted: !prev.settings.muted },
+      };
+      writeSave(next);
+      return next;
+    });
   }, []);
 
   const handleUpdateSettings = useCallback((partial: Partial<GameSettings>) => {
     const engine = engineRef.current;
-    if (!engine) return;
-    const next = engine.updateSettings(partial);
-    setSave(next);
+    if (engine) {
+      const next = engine.updateSettings(partial);
+      setSave(next);
+      return;
+    }
+    setSave((prev) => {
+      const next: SaveData = {
+        ...prev,
+        settings: { ...prev.settings, ...partial },
+      };
+      writeSave(next);
+      return next;
+    });
   }, []);
 
   const handleBuyUpgrade = useCallback((id: ShopUpgradeId) => {
@@ -208,25 +293,30 @@ export default function App() {
     (screen === 'playing' || screen === 'level_up' || screen === 'paused');
 
   return (
-    <main className="relative w-full h-full overflow-hidden bg-[#280f0f]">
+    <main
+      id="game-stage"
+      aria-label="CHAINBURST Game Arena"
+      className={
+        isViewportLocked
+          ? 'fixed inset-0 z-30 w-full h-full overflow-hidden bg-[#280f0f]'
+          : 'relative w-full h-full overflow-hidden bg-[#280f0f]'
+      }
+    >
       {/* Isolated full-viewport game canvas outside React's render loop */}
       <canvas
         ref={canvasRef}
         data-testid="game-canvas"
-        className="fixed inset-0 w-full h-full block"
-      />
+        aria-label="CHAINBURST game canvas"
+        role="img"
+        width={1280}
+        height={720}
+        className="absolute inset-0 w-full h-full block"
+      >
+        CHAINBURST interactive HTML5 Canvas arena. Enable JavaScript to play this top-down geometric
+        survivor-roguelite.
+      </canvas>
 
-      {/* Active Gameplay HUD */}
-      {showGameplayHud && (
-        <Hud
-          hud={hud}
-          muted={save.settings.muted}
-          onPause={handlePause}
-          onToggleMute={handleToggleMute}
-        />
-      )}
-
-      {/* Title Screen */}
+      {/* Title Screen (eagerly rendered for instant FCP/LCP) */}
       {screen === 'title' && subModal === 'none' && (
         <Title
           save={save}
@@ -239,74 +329,80 @@ export default function App() {
         />
       )}
 
-      {/* Starting Weapon Select */}
-      {screen === 'weapon_select' && (
-        <WeaponSelect
-          mode={selectedMode}
-          dailyDate={daily.dateStr}
-          freeSeed={freeSeed}
-          fourthWeaponUnlocked={(save.shopRanks.fourth_weapon ?? 0) > 0}
-          onRerollSeed={() => setFreeSeed(generateRandomSeed())}
-          onSelectWeapon={handleSelectWeapon}
-          onBack={() => setScreen('title')}
-        />
-      )}
+      {/* Lazy-loaded Gameplay HUD & Modals */}
+      <Suspense fallback={null}>
+        {showGameplayHud && (
+          <Hud
+            hud={hud}
+            muted={save.settings.muted}
+            onPause={handlePause}
+            onToggleMute={handleToggleMute}
+          />
+        )}
 
-      {/* Level-Up Choice Modal */}
-      {screen === 'level_up' && hud && (
-        <LevelUp
-          level={hud.level}
-          offers={offers}
-          rerollsLeft={rerollsLeft}
-          onSelect={handleSelectUpgrade}
-          onReroll={handleRerollOffers}
-        />
-      )}
+        {screen === 'weapon_select' && (
+          <WeaponSelect
+            mode={selectedMode}
+            dailyDate={daily.dateStr}
+            freeSeed={freeSeed}
+            fourthWeaponUnlocked={(save.shopRanks.fourth_weapon ?? 0) > 0}
+            onRerollSeed={() => setFreeSeed(generateRandomSeed())}
+            onSelectWeapon={handleSelectWeapon}
+            onBack={() => setScreen('title')}
+          />
+        )}
 
-      {/* Pause Modal */}
-      {screen === 'paused' && subModal === 'none' && (
-        <Pause
-          onResume={handleResume}
-          onRestart={handleRetry}
-          onOpenSettings={() => setSubModal('settings')}
-          onQuitToTitle={handleReturnToTitle}
-        />
-      )}
+        {screen === 'level_up' && hud && (
+          <LevelUp
+            level={hud.level}
+            offers={offers}
+            rerollsLeft={rerollsLeft}
+            onSelect={handleSelectUpgrade}
+            onReroll={handleRerollOffers}
+          />
+        )}
 
-      {/* Game Over / Victory Screen */}
-      {screen === 'gameover' && summary && subModal === 'none' && (
-        <GameOver
-          summary={summary}
-          onRetry={handleRetry}
-          onOpenShop={() => setSubModal('shop')}
-          onTitle={handleReturnToTitle}
-        />
-      )}
+        {screen === 'paused' && subModal === 'none' && (
+          <Pause
+            onResume={handleResume}
+            onRestart={handleRetry}
+            onOpenSettings={() => setSubModal('settings')}
+            onQuitToTitle={handleReturnToTitle}
+          />
+        )}
 
-      {/* Meta Overlays: Shop, Codex, Settings */}
-      {subModal === 'shop' && (
-        <Shop
-          save={save}
-          onBuy={handleBuyUpgrade}
-          onClose={() => setSubModal('none')}
-        />
-      )}
+        {screen === 'gameover' && summary && subModal === 'none' && (
+          <GameOver
+            summary={summary}
+            onRetry={handleRetry}
+            onOpenShop={() => setSubModal('shop')}
+            onTitle={handleReturnToTitle}
+          />
+        )}
 
-      {subModal === 'codex' && (
-        <Codex save={save} onClose={() => setSubModal('none')} />
-      )}
+        {subModal === 'shop' && (
+          <Shop
+            save={save}
+            onBuy={handleBuyUpgrade}
+            onClose={() => setSubModal('none')}
+          />
+        )}
 
-      {subModal === 'settings' && (
-        <Settings
-          settings={save.settings}
-          onUpdate={handleUpdateSettings}
-          onResetSave={handleResetSave}
-          onClose={() => setSubModal('none')}
-        />
-      )}
+        {subModal === 'codex' && (
+          <Codex save={save} onClose={() => setSubModal('none')} />
+        )}
 
-      {/* Optional ?debug=1 developer overlay */}
-      {queryParams.debug && <DebugOverlay engine={engineInstance} />}
+        {subModal === 'settings' && (
+          <Settings
+            settings={save.settings}
+            onUpdate={handleUpdateSettings}
+            onResetSave={handleResetSave}
+            onClose={() => setSubModal('none')}
+          />
+        )}
+
+        {queryParams.debug && <DebugOverlay engine={engineInstance} />}
+      </Suspense>
     </main>
   );
 }

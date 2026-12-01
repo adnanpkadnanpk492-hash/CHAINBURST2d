@@ -59,10 +59,12 @@ export class GameRenderer {
   private titleScrimGrad: CanvasGradient | null = null;
   private lowHpGrad: CanvasGradient | null = null;
 
-  constructor() {
-    if (typeof document !== 'undefined') {
-      this.buildSpriteCache();
-    }
+  private spritesBuilt = false;
+
+  private ensureSpriteCache(): void {
+    if (this.spritesBuilt || typeof document === 'undefined') return;
+    this.spritesBuilt = true;
+    this.buildSpriteCache();
   }
 
   private ensureGradients(ctx: CanvasRenderingContext2D, w: number, h: number): void {
@@ -266,6 +268,8 @@ export class GameRenderer {
       this.drawAmbientShowcase(ctx, width, height, state.time);
       return;
     }
+
+    this.ensureSpriteCache();
 
     ctx.save();
     ctx.translate(width * 0.5 - camX, height * 0.5 - camY);

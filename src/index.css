@@ -11,25 +11,48 @@
 
 @layer base {
   html,
-  body,
-  #root {
+  body {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     margin: 0;
     padding: 0;
-    overflow: hidden;
     background-color: #280f0f;
     color: #f4e6c3;
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Lock viewport scroll during active gameplay, modals, pause, or game-over */
+  body[data-locked="true"] {
+    overflow: hidden;
+    height: 100dvh;
     -webkit-user-select: none;
     user-select: none;
-    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    width: 100%;
+    height: 100dvh;
+    min-height: 540px;
+    position: relative;
+    overflow: hidden;
+    background-color: #280f0f;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   canvas {
     display: block;
     touch-action: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #f4e6c3;
+    outline-offset: 2px;
   }
 }
 
@@ -63,4 +86,11 @@
 
 .animate-combo-banner {
   animation: comboSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-combo-banner {
+    animation: none;
+    transform: translate(-50%, 0);
+  }
 }

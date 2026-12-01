@@ -2,20 +2,606 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>CHAINBURST</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="shortcut icon" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./favicon.svg" />
-    <meta name="theme-color" content="#280f0f" />
-    <meta name="description" content="Top-down geometric arena survivor-roguelite powered by elemental combo chain reactions." />
-    <meta property="og:title" content="CHAINBURST" />
-    <meta property="og:description" content="Top-down geometric arena survivor-roguelite powered by elemental combo chain reactions." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CHAINBURST: Free Browser Survivor Roguelite Arena Game</title>
+    <meta
+      name="description"
+      content="Play CHAINBURST free in your browser: a top-down geometric arena survivor-roguelite where 5 elements fuse into 7 chain-reaction combos. No download."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CHAINBURST" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:title" content="CHAINBURST: Free Browser Survivor Roguelite Arena Game" />
+    <meta
+      property="og:description"
+      content="Play CHAINBURST free in your browser: a top-down geometric arena survivor-roguelite where 5 elements fuse into 7 chain-reaction combos. No download."
+    />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="CHAINBURST top-down geometric arena survivor-roguelite featuring elemental combo chain reactions in mahogany, copper, gold, and cream."
+    />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CHAINBURST: Free Browser Survivor Roguelite Arena Game" />
+    <meta
+      name="twitter:description"
+      content="Play CHAINBURST free in your browser: a top-down geometric arena survivor-roguelite where 5 elements fuse into 7 chain-reaction combos. No download."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="CHAINBURST top-down geometric arena survivor-roguelite featuring elemental combo chain reactions in mahogany, copper, gold, and cream."
+    />
+
+    <!-- App & Browser Metadata -->
+    <meta name="theme-color" content="#280f0f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="CHAINBURST" />
+    <meta name="apple-mobile-web-app-title" content="CHAINBURST" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Icons & Web App Manifest -->
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["VideoGame", "WebApplication"],
+            "@id": "__SITE_URL__/#game",
+            "name": "CHAINBURST",
+            "url": "__SITE_URL__/",
+            "description": "Play CHAINBURST free in your browser: a top-down geometric arena survivor-roguelite where 5 elements fuse into 7 chain-reaction combos. No download.",
+            "genre": ["Roguelite", "Survivor", "Action"],
+            "gamePlatform": "Web Browser",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "playMode": "SinglePlayer",
+            "inLanguage": "en",
+            "isAccessibleForFree": true,
+            "image": "__SITE_URL__/og-image.png",
+            "screenshot": "__SITE_URL__/og-image.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "__SITE_URL__/"
+            },
+            "author": {
+              "@id": "__SITE_URL__/#organization"
+            },
+            "publisher": {
+              "@id": "__SITE_URL__/#organization"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "name": "CHAINBURST",
+            "url": "__SITE_URL__/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "__SITE_URL__/#organization"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "__SITE_URL__/#organization",
+            "name": "CHAINBURST",
+            "url": "__SITE_URL__/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "__SITE_URL__/icon-512.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "__SITE_URL__/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is CHAINBURST free to play without downloading anything?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. CHAINBURST is a 100% free, client-side HTML5 browser game that runs directly in desktop and mobile web browsers with no downloads, installs, or accounts required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do elemental combo chain reactions work in CHAINBURST?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every elemental modifier you pick applies to all of your weapons. Owning specific pairs of the 5 modifiers—Ignite, Frost, Static, Volatile, and Splinter—automatically unlocks one of 7 escalating chain-reaction combos such as Napalm, Shatter, Storm, Plasma, Superconductor, Cluster, or Thermal Shock."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What controls does CHAINBURST support on desktop and mobile?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On desktop, move with WASD or Arrow Keys, select level-up upgrades with keys 1 to 4, press R to reroll, Esc or P to pause, and M to mute. On mobile, touch and drag anywhere on the left side of the arena to steer with the floating virtual joystick. Gamepad left-stick movement and Start-button pause are also supported."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long is a run and how do you win?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each run lasts 5 minutes against escalating waves of Drifters, Swarmers, Brutes, Spitters, and Elite squads. At 5:00, the 3-phase final boss The Core spawns; destroying The Core wins the run."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does CHAINBURST save my progress and Daily Challenge scores?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Earned Credits, Meta Upgrade Shop ranks, discovered Combo Codex entries, audio and accessibility settings, and Daily Challenge best scores are saved locally in your browser via localStorage."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Critical inline CSS for immediate zero-CLS first paint and static crawlable guide -->
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html {
+        background-color: #280f0f;
+        color: #f4e6c3;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #280f0f;
+        color: #f4e6c3;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        overscroll-behavior: none;
+        touch-action: manipulation;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        z-index: 100;
+        padding: 10px 16px;
+        background: #d8b773;
+        color: #280f0f;
+        font-weight: 700;
+        border-radius: 6px;
+        text-decoration: none;
+      }
+      .skip-link:focus {
+        left: 12px;
+        outline: 2px solid #f4e6c3;
+        outline-offset: 2px;
+      }
+      #root {
+        width: 100%;
+        height: 100dvh;
+        min-height: 540px;
+        position: relative;
+        overflow: hidden;
+        background-color: #280f0f;
+      }
+      .boot-shell {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 32px;
+        box-sizing: border-box;
+        background-color: #280f0f;
+      }
+      .boot-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        color: #f4e6c3;
+        margin: 0 0 10px;
+      }
+      .boot-title span {
+        color: #d8b773;
+      }
+      .boot-copy {
+        max-width: 440px;
+        margin: 0 0 18px;
+        color: rgba(244, 230, 195, 0.85);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .noscript-box {
+        margin-top: 16px;
+        max-width: 520px;
+        padding: 16px;
+        background: #3a1616;
+        border: 1px solid #d8b773;
+        border-radius: 8px;
+        color: #f4e6c3;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .seo-guide {
+        background-color: #280f0f;
+        border-top: 1px solid rgba(170, 107, 63, 0.55);
+        color: #f4e6c3;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      .seo-guide-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 56px 24px 64px;
+      }
+      .seo-guide h1 {
+        margin: 0 0 14px;
+        font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+        line-height: 1.2;
+        font-weight: 900;
+        color: #f4e6c3;
+        letter-spacing: -0.01em;
+      }
+      .seo-guide h2 {
+        margin: 40px 0 14px;
+        font-size: 1.35rem;
+        line-height: 1.3;
+        font-weight: 800;
+        color: #d8b773;
+      }
+      .seo-guide h3 {
+        margin: 0 0 6px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #f4e6c3;
+      }
+      .seo-guide p,
+      .seo-guide li {
+        color: rgba(244, 230, 195, 0.88);
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .seo-guide-lead {
+        max-width: 72ch;
+        font-size: 1.05rem !important;
+        margin: 0 0 24px;
+      }
+      .seo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+      }
+      .seo-card {
+        background: #3a1616;
+        border: 1px solid rgba(170, 107, 63, 0.65);
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .seo-card p {
+        margin: 0;
+        font-size: 0.88rem;
+      }
+      .seo-tag {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #d8b773;
+        margin-bottom: 6px;
+      }
+      .seo-faq-list {
+        display: grid;
+        gap: 12px;
+      }
+      .seo-faq-item {
+        background: #3a1616;
+        border: 1px solid rgba(170, 107, 63, 0.65);
+        border-radius: 8px;
+        padding: 16px 18px;
+      }
+      .seo-faq-item h3 {
+        color: #f4e6c3;
+        margin: 0 0 8px;
+      }
+      .seo-faq-item p {
+        margin: 0;
+      }
+      .seo-footer {
+        margin-top: 44px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(170, 107, 63, 0.4);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: rgba(216, 183, 115, 0.85);
+      }
+      .seo-back-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 18px;
+        background: #d8b773;
+        color: #280f0f;
+        font-weight: 700;
+        border-radius: 6px;
+        text-decoration: none;
+      }
+      .seo-back-link:hover,
+      .seo-back-link:focus-visible {
+        background: #f4e6c3;
+        outline: 2px solid #f4e6c3;
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-[#280f0f] text-[#f4e6c3] antialiased overflow-hidden select-none">
-    <div id="root"></div>
+  <body class="bg-[#280f0f] text-[#f4e6c3] antialiased" data-state="title">
+    <a class="skip-link" href="#game-guide">Skip to game guide &amp; controls</a>
+
+    <!-- Primary Full-Viewport Interactive Game Stage -->
+    <div id="root">
+      <div class="boot-shell">
+        <div class="boot-title" aria-hidden="true">CHAIN<span>BURST</span></div>
+        <p class="boot-copy">
+          Combine elemental upgrades to trigger screen-filling chain reactions. Survive 5 minutes and destroy The Core.
+        </p>
+        <noscript>
+          <div class="noscript-box">
+            <strong>JavaScript is required to play CHAINBURST.</strong> CHAINBURST is a free, client-side HTML5
+            Canvas survivor-roguelite arena game with procedural Web Audio. Please enable JavaScript in your browser to
+            launch the arena, or read the full controls and elemental combo guide below.
+          </div>
+        </noscript>
+      </div>
+    </div>
+
+    <!-- Static, Crawlable & Player-Useful Game Guide (Rendered in Raw HTML) -->
+    <article id="game-guide" class="seo-guide" aria-labelledby="guide-title">
+      <div class="seo-guide-inner">
+        <header>
+          <h1 id="guide-title">CHAINBURST: Elemental Chain Reaction Survivor Roguelite</h1>
+          <p class="seo-guide-lead">
+            <strong>CHAINBURST</strong> is a free HTML5 browser game and top-down geometric arena survivor-roguelite
+            built around elemental chain reactions. Move through an infinite scrolling grid while your weapons fire
+            automatically, collect XP gems to level up, fuse 5 elemental modifiers into 7 escalating combo synergies,
+            survive 5 minutes of bullet-heaven swarms, and destroy the 3-phase boss <strong>The Core</strong>—all with
+            no download required.
+          </p>
+        </header>
+
+        <section aria-labelledby="how-to-play-heading">
+          <h2 id="how-to-play-heading">How to Play</h2>
+          <div class="seo-grid">
+            <div class="seo-card">
+              <div class="seo-tag">STEP 01 · DEPLOY</div>
+              <h3>Choose Your Mode &amp; Weapon</h3>
+              <p>
+                Pick a seeded <strong>Free Run</strong> or the shared UTC <strong>Daily Challenge</strong>, then start
+                with Pulse Blaster, Orbit Blades, Arc Caster, or the unlockable Nova Lance.
+              </p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">STEP 02 · SURVIVE</div>
+              <h3>Weave Through Geometric Waves</h3>
+              <p>
+                Your weapons auto-fire while you dodge Drifters, Swarmers, Brutes, ranged Spitters, and periodic Elite
+                squads across the open arena.
+              </p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">STEP 03 · FUSE COMBOS</div>
+              <h3>Stack Modifiers &amp; Chain Reactions</h3>
+              <p>
+                Collect XP gems to pause and choose upgrades. Pairing elemental modifiers automatically activates
+                screen-clearing chain reactions recorded in your Combo Codex.
+              </p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">STEP 04 · DEFEAT THE CORE</div>
+              <h3>Survive to 5:00 &amp; Win</h3>
+              <p>
+                At 5:00, <strong>The Core</strong> enters the arena with telegraphed radial bullet rings and swarmer
+                summons across 3 phases. Destroy it to claim victory and bonus Credits.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="controls-heading">
+          <h2 id="controls-heading">Controls (Desktop, Touch &amp; Gamepad)</h2>
+          <div class="seo-grid">
+            <div class="seo-card">
+              <div class="seo-tag">KEYBOARD</div>
+              <h3>Desktop Controls</h3>
+              <p>
+                Move with <strong>WASD</strong> or <strong>Arrow Keys</strong>. Weapons fire automatically. Press
+                <strong>1–4</strong> to pick level-up cards, <strong>R</strong> to reroll offers,
+                <strong>Esc</strong> or <strong>P</strong> to pause, <strong>M</strong> to mute, and
+                <strong>Enter</strong> to start.
+              </p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">MOBILE &amp; TABLET</div>
+              <h3>Touch Controls</h3>
+              <p>
+                Play comfortably in portrait or landscape. Touch and drag anywhere on the left side of the screen to
+                steer with the floating virtual joystick, and tap upgrade cards or HUD buttons directly.
+              </p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">CONTROLLER</div>
+              <h3>Gamepad Support</h3>
+              <p>
+                Plug in a standard controller and steer smoothly with the <strong>left analog stick</strong>. Press the
+                <strong>Start</strong> button at any time to pause or resume your run.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="elements-combos-heading">
+          <h2 id="elements-combos-heading">Elements &amp; Combos</h2>
+          <p>
+            Every run lets you equip up to 3 weapons (4 with the Meta Shop unlock) and up to 4 elemental modifiers. Each
+            element uses a distinct color-blind friendly geometric emblem—<strong>Ignite (Fire triangle)</strong> burns
+            over time, <strong>Frost (Frost diamond)</strong> chills and freezes, <strong>Static (Shock bolt)</strong>
+            chains lightning, <strong>Volatile (Explosive circle)</strong> detonates defeated foes, and
+            <strong>Splinter (Split star)</strong> fires piercing shards. Pairing them triggers 7 automatic combos:
+          </p>
+          <div class="seo-grid">
+            <div class="seo-card">
+              <div class="seo-tag">FIRE + EXPLOSIVE</div>
+              <h3>Napalm</h3>
+              <p>Volatile explosions coat the arena in burning ground pools that scorch and ignite nearby enemies.</p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">FROST + EXPLOSIVE</div>
+              <h3>Shatter</h3>
+              <p>Shattering a frozen enemy doubles explosion damage and blasts cryo-shrapnel outward.</p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">SHOCK + SPLIT</div>
+              <h3>Storm</h3>
+              <p>Every splinter shard crackles with voltage and chains lightning to nearby targets on impact.</p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">FIRE + SHOCK</div>
+              <h3>Plasma</h3>
+              <p>Superheated burning enemies continuously arc unstable plasma bolts to other burning foes.</p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">FROST + SHOCK</div>
+              <h3>Superconductor</h3>
+              <p>Frozen enemies amplify lightning jump range by 85% and add bonus chain hops across crowds.</p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">SPLIT + EXPLOSIVE</div>
+              <h3>Cluster</h3>
+              <p>Splinter shards carry volatile charges that detonate in cascading mini-blasts on contact.</p>
+            </div>
+            <div class="seo-card">
+              <div class="seo-tag">FIRE + FROST</div>
+              <h3>Thermal Shock</h3>
+              <p>Burning and chilled enemies burst in a concussive cryo-fire shockwave that freezes neighbors.</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="features-heading">
+          <h2 id="features-heading">Features</h2>
+          <ul>
+            <li>
+              <strong>4 Distinct Weapons:</strong> Pulse Blaster (auto-aim energy bolts), Orbit Blades (close-range
+              spinning perimeter), Arc Caster (chain lightning), and Nova Lance (high-velocity piercing beam unlocked in
+              the Meta Shop).
+            </li>
+            <li>
+              <strong>4 Passive Upgrades:</strong> Haste (+12% fire rate), Vitality (+20 Max HP and +25 instant heal),
+              Magnet (+35% XP pickup radius), and Fortune (+18% bonus XP from gems).
+            </li>
+            <li>
+              <strong>Daily Challenge &amp; Seeded Free Runs:</strong> Compete on a deterministic daily UTC seed where
+              every player receives the same wave sequence and upgrade offers, and copy shareable run scorecards.
+            </li>
+            <li>
+              <strong>Meta Progression Shop &amp; Combo Codex:</strong> Spend run Credits on 6 permanent upgrades
+              (Reinforced Hull, Thruster Tuning, Tactical Reroll, Data Siphon, Expanded Matrix, and 4th Weapon Slot) and
+              track all 7 discovered combos.
+            </li>
+            <li>
+              <strong>Fast, Zero-Download HTML5 Performance:</strong> 100% client-side procedural HTML5 Canvas graphics
+              and synthesized Web Audio API music/SFX, with Settings toggles for Screen Shake, Reduced Flashing, Damage
+              Numbers, and Fullscreen.
+            </li>
+          </ul>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="seo-faq-list">
+            <div class="seo-faq-item">
+              <h3>Is CHAINBURST free to play without downloading anything?</h3>
+              <p>
+                Yes. CHAINBURST is a 100% free, client-side HTML5 browser game that runs directly in desktop and mobile
+                web browsers with no downloads, installs, or accounts required.
+              </p>
+            </div>
+            <div class="seo-faq-item">
+              <h3>How do elemental combo chain reactions work in CHAINBURST?</h3>
+              <p>
+                Every elemental modifier you pick applies to all of your weapons. Owning specific pairs of the 5
+                modifiers—Ignite, Frost, Static, Volatile, and Splinter—automatically unlocks one of 7 escalating
+                chain-reaction combos such as Napalm, Shatter, Storm, Plasma, Superconductor, Cluster, or Thermal Shock.
+              </p>
+            </div>
+            <div class="seo-faq-item">
+              <h3>What controls does CHAINBURST support on desktop and mobile?</h3>
+              <p>
+                On desktop, move with WASD or Arrow Keys, select level-up upgrades with keys 1 to 4, press R to reroll,
+                Esc or P to pause, and M to mute. On mobile, touch and drag anywhere on the left side of the arena to
+                steer with the floating virtual joystick. Gamepad left-stick movement and Start-button pause are also
+                supported.
+              </p>
+            </div>
+            <div class="seo-faq-item">
+              <h3>How long is a run and how do you win?</h3>
+              <p>
+                Each run lasts 5 minutes against escalating waves of Drifters, Swarmers, Brutes, Spitters, and Elite
+                squads. At 5:00, the 3-phase final boss The Core spawns; destroying The Core wins the run.
+              </p>
+            </div>
+            <div class="seo-faq-item">
+              <h3>Does CHAINBURST save my progress and Daily Challenge scores?</h3>
+              <p>
+                Yes. Earned Credits, Meta Upgrade Shop ranks, discovered Combo Codex entries, audio and accessibility
+                settings, and Daily Challenge best scores are saved locally in your browser via localStorage.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="seo-footer">
+          <span>CHAINBURST · Free HTML5 Geometric Arena Survivor-Roguelite</span>
+          <a class="seo-back-link" href="#root">Back to Arena ↑</a>
+        </footer>
+      </div>
+    </article>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

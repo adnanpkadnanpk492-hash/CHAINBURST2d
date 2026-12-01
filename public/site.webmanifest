@@ -1,0 +1,35 @@
+{
+  "name": "CHAINBURST: Elemental Chain Reaction Survivor Roguelite",
+  "short_name": "CHAINBURST",
+  "description": "Free browser-based top-down geometric arena survivor-roguelite powered by 5 elemental modifiers and 7 chain-reaction combos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#280f0f",
+  "theme_color": "#280f0f",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

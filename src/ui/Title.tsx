@@ -29,6 +29,11 @@ export const Title: React.FC<TitleProps> = ({
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat) return;
       if (e.code === 'Enter' || e.code === 'Space') {
+        const active = document.activeElement as HTMLElement | null;
+        if (active && (active.tagName === 'BUTTON' || active.tagName === 'A' || active.tagName === 'INPUT')) {
+          return;
+        }
+        if (window.scrollY > 120) return;
         e.preventDefault();
         onStartFree();
       }
@@ -38,7 +43,7 @@ export const Title: React.FC<TitleProps> = ({
   }, [onStartFree]);
 
   return (
-    <div className="fixed inset-0 z-20 flex flex-col justify-between p-5 sm:p-10 pointer-events-none">
+    <div className="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-10 pointer-events-none">
       {/* Top utility row */}
       <div className="flex items-center justify-between gap-4 pointer-events-auto">
         <div className="text-xs sm:text-sm text-[#d8b773]/80 tabular-nums flex items-center gap-2.5 flex-wrap">
@@ -163,6 +168,12 @@ export const Title: React.FC<TitleProps> = ({
           >
             Settings
           </button>
+          <a
+            href="#game-guide"
+            className="min-h-[44px] px-4 py-2 inline-flex items-center bg-[#3a1616]/90 hover:bg-[#552222] border border-[#aa6b3f]/80 hover:border-[#d8b773] text-[#d8b773] hover:text-[#f4e6c3] text-sm font-medium rounded-md transition-colors whitespace-nowrap"
+          >
+            Guide &amp; FAQ
+          </a>
         </div>
       </div>
 

@@ -12,3 +12,6 @@ coverage/
 bun.lock
 .env*
 !.env.example
+seo-baseline.json
+seo-after-*.json
+

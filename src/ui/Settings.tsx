@@ -163,6 +163,7 @@ const ToggleRow: React.FC<ToggleRowProps> = ({ label, checked, onToggle }) => (
     <button
       type="button"
       role="switch"
+      aria-label={label}
       aria-checked={checked}
       onClick={onToggle}
       className={`min-h-[44px] min-w-[68px] px-3 rounded-md text-xs font-bold border transition-colors cursor-pointer ${

@@ -164,6 +164,8 @@ export class GameEngine {
 
   public phase: EnginePhase = 'ambient';
   private ambientTime = 0;
+  private ambientRenderAcc = 0;
+  private prefersReducedMotion = false;
   private elapsedSec = 0;
   private kills = 0;
   private mode: GameMode = 'free';
@@ -283,7 +285,13 @@ export class GameEngine {
     window.addEventListener('orientationchange', this.updateCanvasSize);
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
 
+    this.prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     this.lastFrameMs = performance.now();
+    this.renderFrame();
     this.rafId = requestAnimationFrame(this.loop);
   }
 
@@ -329,6 +337,10 @@ export class GameEngine {
     this.input.clear();
     if (document.hidden && this.phase === 'playing') {
       this.pauseGame();
+    }
+    if (!document.hidden) {
+      this.lastFrameMs = performance.now();
+      this.needsRender = true;
     }
   };
 
@@ -582,10 +594,20 @@ export class GameEngine {
     }
 
     if (this.phase === 'ambient') {
-      this.ambientTime += clampedDt;
-      this.cameraX += 26 * clampedDt;
-      this.cameraY += 14 * clampedDt;
-      this.renderFrame();
+      if (!document.hidden && !this.prefersReducedMotion) {
+        this.ambientTime += clampedDt;
+        this.cameraX += 26 * clampedDt;
+        this.cameraY += 14 * clampedDt;
+        this.ambientRenderAcc += rawDt;
+        if (this.ambientRenderAcc >= 1 / 30 || this.needsRender) {
+          this.ambientRenderAcc = 0;
+          this.needsRender = false;
+          this.renderFrame();
+        }
+      } else if (this.needsRender) {
+        this.needsRender = false;
+        this.renderFrame();
+      }
       this.rafId = requestAnimationFrame(this.loop);
       return;
     }
