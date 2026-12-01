@@ -1,7 +1,7 @@
 {
-  "name": "CHAINBURST: Elemental Chain Reaction Survivor Roguelite",
-  "short_name": "CHAINBURST",
-  "description": "Free browser-based top-down geometric arena survivor-roguelite powered by 5 elemental modifiers and 7 chain-reaction combos.",
+  "name": "Detonaut: Chain Reaction Survivors",
+  "short_name": "Detonaut",
+  "description": "Free browser-based top-down geometric arena survivor-roguelite where 5 elemental modifiers fuse into 7 explosive chain-reaction combos.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

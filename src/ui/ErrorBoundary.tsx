@@ -36,7 +36,7 @@ export class ErrorBoundary extends React.Component<
       return (
         <div className="fixed inset-0 flex items-center justify-center p-6 bg-[#280f0f] text-[#f4e6c3]">
           <div className="w-full max-w-md bg-[#3a1616] border border-[#aa6b3f] rounded-lg p-6">
-            <h1 className="text-xl font-bold text-[#d8b773] mb-2">CHAINBURST encountered an error</h1>
+            <h1 className="text-xl font-bold text-[#d8b773] mb-2">Detonaut encountered an error</h1>
             <p className="text-sm text-[#f4e6c3]/85 mb-4 leading-relaxed">
               Something went wrong while running the game. You can reload immediately, or reset local save data if storage became corrupted.
             </p>

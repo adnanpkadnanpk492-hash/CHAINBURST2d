@@ -1,4 +1,4 @@
-// Centralized tuning constants for CHAINBURST.
+// Centralized tuning constants for Detonaut: Chain Reaction Survivors.
 // Edit values here to rebalance pacing, weapons, enemies, combos, or visual budgets.
 
 export type ElementTag = 'FIRE' | 'FROST' | 'SHOCK' | 'EXPLOSIVE' | 'SPLIT';

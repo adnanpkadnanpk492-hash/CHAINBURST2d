@@ -1,4 +1,4 @@
-# CHAINBURST Production SEO & Web Performance Report
+# Detonaut: Chain Reaction Survivors — Production SEO & Web Performance Report
 
 ## 1. Before vs. After Lighthouse Scores
 
@@ -29,14 +29,14 @@
 | `vite.config.ts` | Updated | Added build/dev HTML plugin injecting centralized `SITE_URL`, plus Rollup `manualChunks` (`react-vendor`, `game-engine`) while preserving `base: './'` for itch.io compatibility. |
 | `package.json` | Updated | Added `seo:generate` and `prebuild` hooks; enforced `NODE_ENV=production` in `npm run build` so production bundles always minify React and Vite chunks. |
 | `vercel.json` | Updated | Enabled `cleanUrls: true` and `trailingSlash: false`; added security headers (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy` with `frame-ancestors` permitting itch.io embedding) and tailored `Cache-Control` rules for HTML, hashed `/assets/*`, icons/manifest, and `robots.txt`/`sitemap.xml`. |
-| `src/App.tsx` | Updated | Code-split secondary UI overlays (`Hud`, `WeaponSelect`, `LevelUp`, `Pause`, `GameOver`, `Shop`, `Codex`, `Settings`, `DebugOverlay`) via `React.lazy`, lazily mounted `GameEngine` on first interaction/idle fallback (instant on `?autostart=1`), added `<canvas aria-label="CHAINBURST game canvas" role="img">` with fallback text, and locked viewport scroll (`data-locked="true"`) during gameplay/modals while keeping the guide scrollable from the title screen. |
+| `src/App.tsx` | Updated | Code-split secondary UI overlays (`Hud`, `WeaponSelect`, `LevelUp`, `Pause`, `GameOver`, `Shop`, `Codex`, `Settings`, `DebugOverlay`) via `React.lazy`, lazily mounted `GameEngine` on first interaction/idle fallback (instant on `?autostart=1`), added `<canvas aria-label="Detonaut: Chain Reaction Survivors game canvas" role="img">` with fallback text, and locked viewport scroll (`data-locked="true"`) during gameplay/modals while keeping the guide scrollable from the title screen. |
 | `src/index.css` | Updated | Enabled scrolling to `#game-guide` on the title screen while keeping `body[data-locked="true"]` locked during gameplay, `touch-action: manipulation` on `body`, `touch-action: none` on `canvas`, high-contrast `focus-visible` outlines, and `prefers-reduced-motion` support. |
-| `src/ui/Title.tsx` | Updated | Scoped Title overlay to the `100dvh` stage, added accessible `Guide & FAQ` anchor link (`#game-guide`), and guarded `Enter`/`Space` start shortcuts when interactive controls are focused or scrolled down. |
+| `src/ui/Title.tsx` | Updated | Scoped Title overlay to the `100dvh` stage, updated emblem/wordmark to **Detonaut: Chain Reaction Survivors**, added accessible `Guide & FAQ` anchor link (`#game-guide`), and guarded `Enter`/`Space` start shortcuts when interactive controls are focused or scrolled down. |
 | `src/ui/Settings.tsx` | Updated | Added explicit `aria-label` attributes to all `role="switch"` toggle controls. |
 | `src/game/render.ts` | Updated | Deferred offscreen sprite cache construction (`ensureSpriteCache()`) until the first gameplay frame (idle title showcase draws zero entity sprites). Zero change to gameplay or visuals. |
 | `src/game/engine.ts` | Updated | Respected `prefers-reduced-motion` and paused idle ambient redraws when `document.hidden` is true, pacing ambient title frames to 30 FPS while leaving active 60 Hz gameplay untouched. |
-| `public/og-image.png` | Added | Custom 1200×630 PNG social card (108 KB) rendered from CHAINBURST's exact geometric visuals and 4-color palette. |
-| `public/favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | Added | Full cross-platform favicon and PWA/maskable icon set generated from the CHAINBURST vector emblem. |
+| `public/og-image.png` | Added | Custom 1200×630 PNG social card rendered with Detonaut's geometric starburst emblem, wordmark, and 4-color palette. |
+| `public/favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | Added | Full cross-platform favicon and PWA/maskable icon set generated from the Detonaut vector starburst emblem. |
 | `public/robots.txt`, `sitemap.xml`, `site.webmanifest`, `404.html` | Added | Generated crawl/index files, web manifest, and branded `noindex` 404 page linking back to `/`. |
 | `metadata.json`, `.env.example`, `.gitignore` | Updated | Synced app description, documented optional `SITE_URL` override, and ignored temporary Lighthouse JSON reports. |
 
@@ -54,9 +54,9 @@
 
 ## 4. Assumptions & Architectural Decisions
 
-1. **Single-Page Architecture**: CHAINBURST is intentionally a focused single-page HTML5 arena game. Instead of splitting thin pages (`/how-to-play`, `/elements`, `/about`), all rich player documentation, controls, 5 elements, 7 combos, and 5 FAQs live directly in semantic HTML below the title stage on `/` so authority and crawlability consolidate on one strong canonical URL.
+1. **Single-Page Architecture**: Detonaut: Chain Reaction Survivors is intentionally a focused single-page HTML5 arena game. Instead of splitting thin pages (`/how-to-play`, `/elements`, `/about`), all rich player documentation, controls, 5 elements, 7 combos, and 5 FAQs live directly in semantic HTML below the title stage on `/` so authority and crawlability consolidate on one strong canonical URL.
 2. **Analytics Intentionally Omitted**: Adding Vercel Web Analytics (`/_vercel/insights/script.js`) would introduce a runtime network request (violating the game's zero-network-request architecture and causing 404 console errors when hosted on itch.io). If you want cookieless analytics strictly on Vercel later, enable **Web Analytics** in the Vercel dashboard and add `@vercel/analytics` conditionally on `window.location.hostname.endsWith('vercel.app')` (or your custom domain), plus a short privacy note.
-3. **CSP `frame-ancestors`**: `vercel.json` intentionally sets `frame-ancestors 'self' https://*.itch.io https://itch.io https://*.hwcdn.net` rather than `X-Frame-Options: DENY` so CHAINBURST remains embeddable on itch.io while blocking unauthorized clickjacking embeds.
+3. **CSP `frame-ancestors`**: `vercel.json` intentionally sets `frame-ancestors 'self' https://*.itch.io https://itch.io https://*.hwcdn.net` rather than `X-Frame-Options: DENY` so Detonaut remains embeddable on itch.io while blocking unauthorized clickjacking embeds.
 4. **Git Branching Note**: This AI Studio workspace does not contain a local `.git` repository; push changes to GitHub (on your chosen branch such as `seo/production-optimization` or `main`) using the top-right GitHub sync button.
 
 ---
@@ -74,7 +74,7 @@
      - [PageSpeed Insights](https://pagespeed.web.dev/) (confirm real-edge Mobile & Desktop CWV).
      - [OpenGraph.xyz](https://www.opengraph.xyz/) / Facebook Sharing Debugger / LinkedIn Post Inspector / X Card Validator (confirm the 1200×630 `og-image.png` renders cleanly).
 4. **Switch to a Custom Domain (Strongly Recommended)**:
-   - A `*.vercel.app` subdomain carries less domain authority and trust than a dedicated domain (e.g., `chainburstgame.com` or `playchainburst.com`).
+   - A `*.vercel.app` subdomain carries less domain authority and trust than a dedicated domain (e.g., `detonaut.com` or `playdetonaut.com`).
    - Once you connect a custom domain in Vercel (with `www` redirecting to the apex domain), update **one single line** in `site.config.json`:
      ```json
      "siteUrl": "https://your-custom-domain.com"

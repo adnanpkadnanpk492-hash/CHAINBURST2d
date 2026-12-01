@@ -318,7 +318,7 @@ test('Save sanitization, shop purchases, scoring, and Daily share formatting wor
     activeTags: ['FIRE', 'SHOCK', 'FROST'],
     victory: false,
   });
-  assert.equal(share, 'CHAINBURST Daily 2026-11-26 | Score 12,340 | Combos 4/7 | 🔥⚡❄️');
+  assert.equal(share, 'Detonaut Daily 2026-11-26 | Score 12,340 | Combos 4/7 | 🔥⚡❄️');
 });
 
 test('High-tier chain reactions spawn secondary radial spark explosions and scale with tier', () => {

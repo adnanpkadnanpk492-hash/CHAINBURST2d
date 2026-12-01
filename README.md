@@ -1,6 +1,6 @@
-# CHAINBURST
+# Detonaut: Chain Reaction Survivors
 
-**CHAINBURST** is a 100% client-side, zero-dependency-asset top-down 2D neon geometric arena survivor-roguelite built with Vite, TypeScript, HTML5 Canvas, and the Web Audio API. Pair elemental modifiers to trigger 7 escalating combo chain reactions, survive 5 minutes, and defeat **The Core**.
+**Detonaut: Chain Reaction Survivors** is a 100% client-side, zero-dependency-asset top-down 2D geometric arena survivor-roguelite built with Vite, TypeScript, HTML5 Canvas, and the Web Audio API. Pair elemental modifiers to trigger 7 escalating combo chain reactions, survive 5 minutes, and defeat **The Core**.
 
 ---
 
@@ -95,17 +95,17 @@ Every gameplay tuning constant lives in `src/game/config.ts`:
 2. **Zip the contents of `dist/`** (make sure `index.html` is at the root of the zip, not nested inside a `dist/` folder):
    - **macOS / Linux**:
      ```bash
-     cd dist && zip -r ../chainburst-itch.zip . && cd ..
+     cd dist && zip -r ../detonaut-itch.zip . && cd ..
      ```
    - **Windows (PowerShell)**:
      ```powershell
-     Compress-Archive -Path dist\* -DestinationPath chainburst-itch.zip -Force
+     Compress-Archive -Path dist\* -DestinationPath detonaut-itch.zip -Force
      ```
 3. **Create a new project on itch.io**:
    - Go to [itch.io/game/new](https://itch.io/game/new).
    - Set **Kind of project** to **HTML**.
-   - Upload `chainburst-itch.zip` and check **"This file will be played in the browser"**.
+   - Upload `detonaut-itch.zip` and check **"This file will be played in the browser"**.
 4. **Configure Embed Options**:
    - **Viewport dimensions**: `1280 × 720` (or enable **"Automatically start on page load"** and **"Fullscreen button"**).
-   - Enable **"Mobile friendly"** (CHAINBURST adapts to both portrait and landscape touch screens and blocks scroll/zoom gestures on the canvas).
+   - Enable **"Mobile friendly"** (Detonaut adapts to both portrait and landscape touch screens and blocks scroll/zoom gestures on the canvas).
 5. **Save & View Page** — verify the game loads cleanly inside itch.io's iframe with zero external network requests.

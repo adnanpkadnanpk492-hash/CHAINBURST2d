@@ -84,32 +84,60 @@ export const Title: React.FC<TitleProps> = ({
       <div className="my-auto max-w-lg pointer-events-auto">
         {/* Bespoke inline SVG Title Emblem */}
         <svg
-          viewBox="0 0 460 92"
-          className="w-full max-w-[420px] h-auto mb-3 overflow-visible"
+          viewBox="0 0 460 112"
+          className="w-full max-w-[430px] h-auto mb-3 overflow-visible"
           role="img"
-          aria-label="CHAINBURST"
+          aria-label="Detonaut: Chain Reaction Survivors"
         >
-          {/* Geometric chain icon mark */}
-          <g transform="translate(8, 12)">
-            <polygon points="28,2 52,16 52,44 28,58 4,44 4,16" fill="#552222" stroke="#d8b773" strokeWidth="2.5" />
-            <polygon points="28,12 42,28 28,46 14,28" fill="#d8b773" fillOpacity="0.22" stroke="#f4e6c3" strokeWidth="2" />
-            <circle cx="28" cy="29" r="5" fill="#aa6b3f" />
+          {/* Geometric Detonaut starburst-core emblem */}
+          <g transform="translate(6, 12)">
+            <polygon
+              points="30,2 49,10 58,30 49,50 30,58 11,50 2,30 11,10"
+              fill="#552222"
+              stroke="#d8b773"
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+            />
+            <line x1="30" y1="6" x2="30" y2="14" stroke="#f4e6c3" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="30" y1="46" x2="30" y2="54" stroke="#f4e6c3" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="6" y1="30" x2="14" y2="30" stroke="#f4e6c3" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="46" y1="30" x2="54" y2="30" stroke="#f4e6c3" strokeWidth="2.2" strokeLinecap="round" />
+            <polygon
+              points="30,12 35,25 48,30 35,35 30,48 25,35 12,30 25,25"
+              fill="#d8b773"
+              fillOpacity="0.3"
+              stroke="#f4e6c3"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <circle cx="30" cy="30" r="5.2" fill="#aa6b3f" stroke="#f4e6c3" strokeWidth="1.3" />
           </g>
           {/* Crisp geometric wordmark */}
           <text
-            x="76"
-            y="55"
+            x="80"
+            y="54"
             fill="#f4e6c3"
             fontSize="48"
             fontWeight="900"
-            letterSpacing="3"
+            letterSpacing="4"
             fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
           >
-            CHAIN<tspan fill="#d8b773">BURST</tspan>
+            DETO<tspan fill="#d8b773">NAUT</tspan>
           </text>
-          <line x1="78" y1="68" x2="310" y2="68" stroke="#d8b773" strokeWidth="2" strokeOpacity="0.7" />
-          <line x1="316" y1="68" x2="364" y2="68" stroke="#f4e6c3" strokeWidth="2" />
-          <line x1="370" y1="68" x2="394" y2="68" stroke="#aa6b3f" strokeWidth="2" />
+          <line x1="82" y1="67" x2="296" y2="67" stroke="#d8b773" strokeWidth="2" strokeOpacity="0.75" />
+          <line x1="302" y1="67" x2="348" y2="67" stroke="#f4e6c3" strokeWidth="2" />
+          <line x1="354" y1="67" x2="378" y2="67" stroke="#aa6b3f" strokeWidth="2" />
+          <text
+            x="82"
+            y="91"
+            fill="#d8b773"
+            fontSize="14.5"
+            fontWeight="700"
+            letterSpacing="3.4"
+            fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
+          >
+            CHAIN REACTION SURVIVORS
+          </text>
         </svg>
 
         <p className="text-sm sm:text-base text-[#f4e6c3]/85 mb-6 max-w-md leading-relaxed">

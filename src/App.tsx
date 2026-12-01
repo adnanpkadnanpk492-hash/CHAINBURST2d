@@ -295,7 +295,7 @@ export default function App() {
   return (
     <main
       id="game-stage"
-      aria-label="CHAINBURST Game Arena"
+      aria-label="Detonaut: Chain Reaction Survivors Arena"
       className={
         isViewportLocked
           ? 'fixed inset-0 z-30 w-full h-full overflow-hidden bg-[#280f0f]'
@@ -306,14 +306,14 @@ export default function App() {
       <canvas
         ref={canvasRef}
         data-testid="game-canvas"
-        aria-label="CHAINBURST game canvas"
+        aria-label="Detonaut: Chain Reaction Survivors game canvas"
         role="img"
         width={1280}
         height={720}
         className="absolute inset-0 w-full h-full block"
       >
-        CHAINBURST interactive HTML5 Canvas arena. Enable JavaScript to play this top-down geometric
-        survivor-roguelite.
+        Detonaut: Chain Reaction Survivors interactive HTML5 Canvas arena. Enable JavaScript to play
+        this top-down geometric survivor-roguelite.
       </canvas>
 
       {/* Title Screen (eagerly rendered for instant FCP/LCP) */}

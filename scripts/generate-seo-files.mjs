@@ -8,6 +8,8 @@ const publicDir = path.join(rootDir, 'public');
 const siteConfig = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 const rawUrl = (process.env.SITE_URL || siteConfig.siteUrl || 'https://chainburst.vercel.app').trim();
 const siteUrl = rawUrl.replace(/\/+$/, '');
+const siteName = siteConfig.siteName || 'Detonaut: Chain Reaction Survivors';
+const shortName = siteConfig.shortName || 'Detonaut';
 const todayIso = new Date().toISOString().slice(0, 10);
 
 fs.mkdirSync(publicDir, { recursive: true });
@@ -35,10 +37,10 @@ fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
 // 3. site.webmanifest
 const manifest = {
-  name: 'CHAINBURST: Elemental Chain Reaction Survivor Roguelite',
-  short_name: siteConfig.siteName,
+  name: siteName,
+  short_name: shortName,
   description:
-    'Free browser-based top-down geometric arena survivor-roguelite powered by 5 elemental modifiers and 7 chain-reaction combos.',
+    'Free browser-based top-down geometric arena survivor-roguelite where 5 elemental modifiers fuse into 7 explosive chain-reaction combos.',
   start_url: './',
   scope: './',
   display: 'standalone',
@@ -73,13 +75,13 @@ fs.writeFileSync(
   'utf8'
 );
 
-// 4. Custom 404.html (noindex, styled in CHAINBURST's 4-color palette, link back to game)
+// 4. Custom 404.html (noindex, styled in Detonaut's 4-color palette, link back to game)
 const notFoundHtml = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>404 — Page Not Found | CHAINBURST</title>
+    <title>404 — Page Not Found | ${siteName}</title>
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="${siteConfig.themeColor}" />
     <meta name="color-scheme" content="dark" />
@@ -153,14 +155,14 @@ const notFoundHtml = `<!doctype html>
       <p class="code">ERROR 404</p>
       <h1>Arena Sector Not Found</h1>
       <p>
-        The page you requested does not exist. Jump back into CHAINBURST to play the free browser
+        The page you requested does not exist. Jump back into ${siteName} to play the free browser
         survivor-roguelite.
       </p>
-      <a class="cta" href="/">Play CHAINBURST</a>
+      <a class="cta" href="/">Play ${shortName}</a>
     </main>
   </body>
 </html>
 `;
 fs.writeFileSync(path.join(publicDir, '404.html'), notFoundHtml, 'utf8');
 
-console.log(`Generated SEO files for ${siteUrl} (lastmod ${todayIso})`);
+console.log(`Generated SEO files for ${siteName} at ${siteUrl} (lastmod ${todayIso})`);

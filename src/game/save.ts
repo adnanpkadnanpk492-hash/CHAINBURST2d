@@ -8,7 +8,8 @@ import {
   ShopUpgradeId,
 } from './config';
 
-export const SAVE_STORAGE_KEY = 'chainburst_save_v1';
+export const SAVE_STORAGE_KEY = 'detonaut_save_v1';
+const LEGACY_SAVE_STORAGE_KEY = 'chainburst_save_v1';
 export const SAVE_SCHEMA_VERSION = 1;
 
 export interface GameSettings {
@@ -137,7 +138,9 @@ export function sanitizeSave(raw: unknown): SaveData {
 export function loadSave(): SaveData {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return createDefaultSave();
-    const text = window.localStorage.getItem(SAVE_STORAGE_KEY);
+    const text =
+      window.localStorage.getItem(SAVE_STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_SAVE_STORAGE_KEY);
     if (!text) return createDefaultSave();
     return sanitizeSave(JSON.parse(text));
   } catch {
@@ -159,6 +162,7 @@ export function resetSaveStorage(): SaveData {
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       window.localStorage.removeItem(SAVE_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_SAVE_STORAGE_KEY);
     }
   } catch {
     // ignore
@@ -204,8 +208,8 @@ export function formatShareResult(params: {
 }): string {
   const header =
     params.mode === 'daily'
-      ? `CHAINBURST Daily ${params.dailyDate}`
-      : `CHAINBURST Free #${params.seed}`;
+      ? `Detonaut Daily ${params.dailyDate}`
+      : `Detonaut Free #${params.seed}`;
   const scoreStr = params.score.toLocaleString('en-US');
   const comboStr = `Combos ${params.activeCombos.length}/7`;
   const tagOrder: ElementTag[] = ['FIRE', 'SHOCK', 'FROST', 'EXPLOSIVE', 'SPLIT'];

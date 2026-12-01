@@ -1,7 +1,8 @@
 {
   "siteUrl": "https://chainburst.vercel.app",
-  "siteName": "CHAINBURST",
-  "authorName": "CHAINBURST",
+  "siteName": "Detonaut: Chain Reaction Survivors",
+  "shortName": "Detonaut",
+  "authorName": "Detonaut",
   "locale": "en_US",
   "language": "en",
   "themeColor": "#280f0f",
