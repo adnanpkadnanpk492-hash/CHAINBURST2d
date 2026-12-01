@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --pal-void: #280f0f;
+  --pal-surface: #3a1616;
+  --pal-oxblood: #552222;
+  --pal-copper: #aa6b3f;
+  --pal-gold: #d8b773;
+  --pal-cream: #f4e6c3;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #280f0f;
+    color: #f4e6c3;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  canvas {
+    display: block;
+    touch-action: none;
+  }
+}
+
+.font-mono-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 6px rgba(40, 15, 15, 0.92), 0 0 2px rgba(40, 15, 15, 0.98);
+}
+
+@keyframes comboSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-combo-banner {
+  animation: comboSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
