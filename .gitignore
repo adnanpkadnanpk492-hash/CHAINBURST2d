@@ -2,7 +2,13 @@ node_modules/
 build/
 dist/
 coverage/
+.vite/
+.vercel/
+.playwright-cli/
+.aistudio/
 .DS_Store
 *.log
+*.zip
+bun.lock
 .env*
 !.env.example

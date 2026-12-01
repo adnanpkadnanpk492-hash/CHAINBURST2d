@@ -12,13 +12,13 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     build: {
       target: 'es2020',
       sourcemap: false,
-      minify: 'esbuild' as const,
+      minify: true,
     },
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',

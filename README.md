@@ -60,6 +60,17 @@ npm run preview
 
 ---
 
+## Deploying to Vercel via GitHub
+
+This repository includes a preconfigured `vercel.json` and `engines.node` (`22.x`) so Vercel builds cleanly out of the box:
+
+1. Push this project to a GitHub repository.
+2. In [Vercel](https://vercel.com/new), click **Add New → Project** and import your GitHub repo.
+3. Keep the defaults detected from `vercel.json` (**Framework**: Vite, **Build Command**: `npm run build`, **Output Directory**: `dist`). No environment variables are required.
+4. Click **Deploy** — future pushes to your main branch will automatically redeploy.
+
+---
+
 ## How to Tune Balance (`src/game/config.ts`)
 
 Every gameplay tuning constant lives in `src/game/config.ts`:
